@@ -1,8 +1,127 @@
 @import "tailwindcss";
 
+/* Stardew-valley-style cozy pixel theme.
+   The whole UI already uses the slate/indigo/emerald/amber/rose/sky Tailwind
+   families, so remapping those tokens re-skins every screen without touching
+   component classes. */
+@theme {
+  /* Parchment + wood (was slate) */
+  --color-slate-50: #fbf2dc;
+  --color-slate-100: #f3e4c0;
+  --color-slate-200: #e0c99c;
+  --color-slate-300: #c9a86a;
+  --color-slate-400: #a07f4e;
+  --color-slate-500: #7a5c36;
+  --color-slate-600: #654827;
+  --color-slate-700: #4d3620;
+  --color-slate-800: #3a281a;
+  --color-slate-900: #2b1d12;
+  --color-slate-950: #1e140c;
+  --color-white: #fffbf1;
+
+  /* Painted sign blue (was indigo) */
+  --color-indigo-50: #e8f1f6;
+  --color-indigo-100: #cfe2ec;
+  --color-indigo-200: #b2d2e2;
+  --color-indigo-300: #8ebcd3;
+  --color-indigo-400: #5f9cbd;
+  --color-indigo-500: #3d7fa3;
+  --color-indigo-600: #2f6690;
+  --color-indigo-700: #265577;
+  --color-indigo-800: #1f4460;
+  --color-indigo-900: #1a384f;
+  --color-indigo-950: #122839;
+
+  /* Crop green (was emerald) */
+  --color-emerald-50: #eef6e6;
+  --color-emerald-100: #dcecc9;
+  --color-emerald-200: #c3dda5;
+  --color-emerald-300: #a7c98b;
+  --color-emerald-400: #85b263;
+  --color-emerald-500: #6c9b46;
+  --color-emerald-600: #5c8a3c;
+  --color-emerald-700: #46702f;
+  --color-emerald-800: #375a26;
+  --color-emerald-900: #2c491f;
+  --color-emerald-950: #1b2f13;
+
+  /* Coin gold (was amber) */
+  --color-amber-50: #fdf6e0;
+  --color-amber-100: #f9eac0;
+  --color-amber-200: #f6e3a8;
+  --color-amber-300: #efc75e;
+  --color-amber-400: #e8b84b;
+  --color-amber-500: #e0a82e;
+  --color-amber-600: #c08d1f;
+  --color-amber-700: #966c18;
+  --color-amber-800: #6f5014;
+  --color-amber-900: #4f3a10;
+  --color-amber-950: #2f2209;
+
+  /* Clay red (was rose) */
+  --color-rose-50: #fbeee9;
+  --color-rose-100: #f6dad1;
+  --color-rose-200: #eec0b1;
+  --color-rose-300: #e8a08c;
+  --color-rose-400: #d97a60;
+  --color-rose-500: #c55740;
+  --color-rose-600: #b3402f;
+  --color-rose-700: #923326;
+  --color-rose-800: #70281e;
+  --color-rose-900: #521e16;
+  --color-rose-950: #30110c;
+
+  /* River blue (was sky) */
+  --color-sky-50: #e7f4f9;
+  --color-sky-100: #cbe8f1;
+  --color-sky-200: #a6d6e6;
+  --color-sky-300: #76bcd6;
+  --color-sky-400: #4fa3c7;
+  --color-sky-500: #2e8bb3;
+  --color-sky-600: #2e7fa6;
+  --color-sky-700: #27688a;
+  --color-sky-800: #20526d;
+  --color-sky-900: #1b4458;
+  --color-sky-950: #112d3a;
+
+  /* Chunky pixel-UI frames instead of soft modern cards */
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+
+  --shadow-xs: 0 3px 0 0 #c9a86a;
+  --shadow-sm: 0 3px 0 0 #c9a86a;
+  --shadow-md: 0 4px 0 0 #a07f4e;
+  --shadow-lg: 0 5px 0 0 #7a5c36;
+}
+
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    /* Faint woven-mat texture, like Stardew's menu parchment. */
+    background-color: var(--color-slate-50);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(122, 92, 54, 0.045) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(90deg, rgba(122, 92, 54, 0.045) 0 2px, transparent 2px 4px);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Pixelify Sans', 'Nunito', system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  button {
+    font-family: 'Pixelify Sans', 'Nunito', system-ui, sans-serif;
+  }
+
+  /* Uppercase micro-labels read as pixel-game HUD text. */
+  .uppercase {
+    font-family: 'Pixelify Sans', 'Nunito', system-ui, sans-serif;
+    letter-spacing: 0.08em;
   }
 
   .font-mono-num {
@@ -32,13 +151,13 @@
 
 @keyframes pulse-once {
   0% {
-    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35);
+    box-shadow: 0 0 0 0 rgba(224, 168, 46, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(79, 70, 229, 0);
+    box-shadow: 0 0 0 8px rgba(224, 168, 46, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+    box-shadow: 0 0 0 0 rgba(224, 168, 46, 0);
   }
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runOptimalBot } from './bot';
+import { getTurnCalendarInfo, runOptimalBot } from './bot';
 import { computeScorecard } from './scoring';
 import {
   createInitialSimulationState,
@@ -122,6 +122,22 @@ describe('Supply Chain Simulation Engine', () => {
       expect(bot.cumulative.fillRatePct).toBeGreaterThanOrEqual(85);
       expect(bot.cumulative.annualizedTurns).toBeGreaterThanOrEqual(3.5);
       expect(bot.cumulative.annualizedTurns).toBeLessThanOrEqual(11);
+    }
+  });
+});
+
+describe('calendar labels', () => {
+  it('labels the 36-month history Y1-Y3 and played months Y4-Y5', () => {
+    const scenario = generateScenario('SC-TEST-LABELS');
+
+    const histYears = new Set(
+      scenario.history36.map((p) => p.label.split(' ')[1])
+    );
+    expect([...histYears].sort()).toEqual(['Y1', 'Y2', 'Y3']);
+
+    // Played months must agree with the header clock (getTurnCalendarInfo).
+    for (const turn of [1, 12, 13, 24]) {
+      expect(scenario.future[turn - 1].label).toBe(getTurnCalendarInfo(turn).label);
     }
   });
 });

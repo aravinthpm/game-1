@@ -34,3 +34,26 @@ create policy "Anyone can read leaderboard"
 create policy "Anyone can submit leaderboard run"
   on public.sop_leaderboard for insert
   with check (true);
+
+-- Player reviews collected on the scorecard screen.
+create table if not exists public.sop_reviews (
+  id text primary key,
+  created_at timestamptz not null default now(),
+  player_name text not null,
+  rating integer not null check (rating between 1 and 5),
+  comment text not null default '',
+  seed text not null,
+  horizon integer not null check (horizon in (12, 24)),
+  composite_score integer not null check (composite_score >= 0 and composite_score <= 100)
+);
+
+create index if not exists idx_sop_reviews_created
+  on public.sop_reviews (created_at desc);
+
+alter table public.sop_reviews enable row level security;
+
+-- Players may submit a review; only the project owner (service role / SQL
+-- editor) reads them back, so no public select policy is granted.
+create policy "Anyone can submit a review"
+  on public.sop_reviews for insert
+  with check (true);

@@ -54,7 +54,9 @@ import {
   generateLinkedInPostText,
 } from '../utils/shareCardGenerator';
 import { CopyTableButton } from './CopyTableButton';
+import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { LeaderboardModal } from './LeaderboardModal';
+import { ReviewForm } from './ReviewForm';
 import { TurnLedgerTable } from './TurnLedgerTable';
 
 interface ScreenScorecardProps {
@@ -379,6 +381,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
 
         {/* Quick Top Actions */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <ExploreMoreMenu />
           <button
             type="button"
             onClick={() => setActiveTab('share')}
@@ -672,14 +675,14 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                 <AreaChart data={profitComparisonData}>
                   <defs>
                     <linearGradient id="playerProfitGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.32} />
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="#6c9b46" stopOpacity={0.32} />
+                      <stop offset="95%" stopColor="#6c9b46" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#475569' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   <YAxis
-                    tick={{ fontSize: 11, fill: '#475569' }}
+                    tick={{ fontSize: 11, fill: '#7a5c36' }}
                     tickFormatter={(v) => formatINRCompact(v)}
                   />
                   <Tooltip
@@ -691,7 +694,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                     type="monotone"
                     dataKey="playerProfit"
                     name="You"
-                    stroke="#10b981"
+                    stroke="#6c9b46"
                     fill="url(#playerProfitGrad)"
                     strokeWidth={3}
                     dot={{ r: 3 }}
@@ -700,7 +703,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                     type="monotone"
                     dataKey="botProfit"
                     name="Optimal Bot"
-                    stroke="#4f46e5"
+                    stroke="#2f6690"
                     fill="transparent"
                     strokeWidth={2.5}
                     strokeDasharray="5 4"
@@ -735,21 +738,21 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
             <div className="h-64 w-full">
               <ResponsiveContainer>
                 <ComposedChart data={fulfillmentChartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#475569' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#7a5c36' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   <Tooltip
                     formatter={(value: number, name: string) => [`${formatUnits(value)} u`, name]}
                     contentStyle={{ borderRadius: '12px', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar dataKey="demand" name="Demand" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="fulfilled" name="Fulfilled" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="demand" name="Demand" fill="#a07f4e" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="fulfilled" name="Fulfilled" fill="#6c9b46" radius={[4, 4, 0, 0]} />
                   <Line
                     type="monotone"
                     dataKey="endingOH"
                     name="Ending On-Hand"
-                    stroke="#4f46e5"
+                    stroke="#2f6690"
                     strokeWidth={2.2}
                     dot={{ r: 2.5 }}
                   />
@@ -765,10 +768,10 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
             <div className="h-64 w-full">
               <ResponsiveContainer>
                 <ComposedChart data={costLeakageData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#475569' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   <YAxis
-                    tick={{ fontSize: 11, fill: '#475569' }}
+                    tick={{ fontSize: 11, fill: '#7a5c36' }}
                     tickFormatter={(v) => formatINRCompact(v)}
                   />
                   <Tooltip
@@ -776,10 +779,10 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                     contentStyle={{ borderRadius: '12px', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar dataKey="holding" stackId="cost" name="Holding" fill="#64748b" />
-                  <Bar dataKey="stdOrdering" stackId="cost" name="Std Fees" fill="#0284c7" />
-                  <Bar dataKey="airFreight" stackId="cost" name="Air Freight" fill="#f59e0b" />
-                  <Bar dataKey="backlogAndGW" stackId="cost" name="Backlog+GW" fill="#e11d48" />
+                  <Bar dataKey="holding" stackId="cost" name="Holding" fill="#654827" />
+                  <Bar dataKey="stdOrdering" stackId="cost" name="Std Fees" fill="#2e7fa6" />
+                  <Bar dataKey="airFreight" stackId="cost" name="Air Freight" fill="#e0a82e" />
+                  <Bar dataKey="backlogAndGW" stackId="cost" name="Backlog+GW" fill="#b3402f" />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -808,9 +811,9 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
             <div className="h-64 w-full">
               <ResponsiveContainer>
                 <LineChart data={bullwhipData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#475569' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#7a5c36' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   <Tooltip
                     formatter={(value: number, name: string) => [`${formatUnits(value)} u`, name]}
                     contentStyle={{ borderRadius: '12px', fontSize: '12px' }}
@@ -820,7 +823,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                     type="monotone"
                     dataKey="ordersPlaced"
                     name="Orders Placed"
-                    stroke="#f59e0b"
+                    stroke="#e0a82e"
                     strokeWidth={2.5}
                     dot={{ r: 3 }}
                   />
@@ -828,7 +831,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
                     type="monotone"
                     dataKey="actualDemand"
                     name="Actual Demand"
-                    stroke="#0f172a"
+                    stroke="#2b1d12"
                     strokeWidth={2.2}
                     strokeDasharray="4 3"
                     dot={{ r: 2.5 }}
@@ -932,6 +935,13 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
           <TurnLedgerTable logs={playerState.logs} seed={playerState.seed} />
         </div>
       )}
+
+      <ReviewForm
+        playerName={playerState.playerName}
+        seed={playerState.seed}
+        horizon={playerState.horizon}
+        compositeScore={score.compositeScore}
+      />
 
       <LeaderboardModal
         open={leaderboardOpen}

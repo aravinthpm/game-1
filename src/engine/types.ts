@@ -29,11 +29,11 @@ export interface ScenarioData {
   seed: string;
   /** Months -59..0 (60 months = 5 years) */
   history: MonthlyDemandPoint[];
-  /** Months -35..0 (36 months = Years 3-5) */
+  /** Months -35..0 (36 months, displayed as Years 1-3) */
   history36: MonthlyDemandPoint[];
   /** Years 1..5 */
   annualTrends: AnnualDemandPoint[];
-  /** Months 1..24 (24 months = Years 6-7) */
+  /** Months 1..24 (24 months, displayed as Years 4-5) */
   future: MonthlyDemandPoint[];
   /** 36-month historical averages per SKU */
   avg36: Record<SkuId, number>;

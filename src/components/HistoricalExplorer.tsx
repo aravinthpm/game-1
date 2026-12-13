@@ -275,19 +275,19 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
             <div style={{ width: '100%', height: chartHeight }}>
               <ResponsiveContainer>
                 <LineChart data={monthlyData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
                   <XAxis
                     dataKey="label"
                     interval={2}
-                    tick={{ fontSize: 11, fill: '#475569' }}
+                    tick={{ fontSize: 11, fill: '#7a5c36' }}
                   />
-                  <YAxis yAxisId="left" tick={{ fontSize: 11, fill: '#475569' }} />
+                  <YAxis yAxisId="left" tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   {(skuFilter === 'ALL' || skuFilter === 'C') && (
                     <YAxis
                       yAxisId="right"
                       orientation="right"
                       domain={[0, 14]}
-                      tick={{ fontSize: 11, fill: '#4f46e5' }}
+                      tick={{ fontSize: 11, fill: '#2f6690' }}
                     />
                   )}
                   <Tooltip
@@ -300,7 +300,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                     ]}
                     contentStyle={{
                       borderRadius: '12px',
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid #e0c99c',
                       fontSize: '12px',
                     }}
                   />
@@ -311,7 +311,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                       type="monotone"
                       dataKey="A"
                       name="SKU A (Smart Energy Meters)"
-                      stroke="#10b981"
+                      stroke="#6c9b46"
                       strokeWidth={2.4}
                       dot={false}
                       activeDot={{ r: 5 }}
@@ -323,7 +323,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                       type="monotone"
                       dataKey="B"
                       name="SKU B (HVAC Compressors)"
-                      stroke="#f59e0b"
+                      stroke="#e0a82e"
                       strokeWidth={2}
                       dot={{ r: 2 }}
                       activeDot={{ r: 5 }}
@@ -335,7 +335,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                       type="stepAfter"
                       dataKey="C"
                       name="SKU C (Transformers, Right Axis)"
-                      stroke="#4f46e5"
+                      stroke="#2f6690"
                       strokeWidth={2}
                       dot={{ r: 2.5 }}
                     />
@@ -354,9 +354,9 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
             <div style={{ width: '100%', height: chartHeight }}>
               <ResponsiveContainer>
                 <LineChart data={seasonalOverlayData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e0c99c" />
+                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#7a5c36' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#7a5c36' }} />
                   <Tooltip
                     formatter={(value: number, name: string) => [
                       `${formatUnits(value)} units`,
@@ -364,7 +364,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                     ]}
                     contentStyle={{
                       borderRadius: '12px',
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid #e0c99c',
                       fontSize: '12px',
                     }}
                   />
@@ -373,7 +373,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                     type="monotone"
                     dataKey="Y1"
                     name="Year 1 (Hist)"
-                    stroke="#94a3b8"
+                    stroke="#a07f4e"
                     strokeWidth={2}
                     strokeDasharray="4 4"
                     dot={{ r: 3 }}
@@ -382,7 +382,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                     type="monotone"
                     dataKey="Y2"
                     name="Year 2 (Hist)"
-                    stroke="#0284c7"
+                    stroke="#2e7fa6"
                     strokeWidth={2.2}
                     dot={{ r: 3 }}
                   />
@@ -390,7 +390,7 @@ export const HistoricalExplorer: React.FC<HistoricalExplorerProps> = ({
                     type="monotone"
                     dataKey="Y3"
                     name="Year 3 (Most Recent)"
-                    stroke="#059669"
+                    stroke="#46702f"
                     strokeWidth={2.8}
                     dot={{ r: 4 }}
                   />

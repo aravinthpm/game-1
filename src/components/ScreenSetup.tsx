@@ -23,6 +23,7 @@ import { formatINR, formatINRCompact, formatUnits } from '../utils/formatters';
 import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { HistoricalExplorer } from './HistoricalExplorer';
 import { LeaderboardModal } from './LeaderboardModal';
+import { ThemeToggle } from './ThemeToggle';
 import { WalkthroughModal } from './WalkthroughModal';
 
 interface ScreenSetupProps {
@@ -75,6 +76,7 @@ export const ScreenSetup: React.FC<ScreenSetupProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <ThemeToggle />
           <ExploreMoreMenu />
 
           <button

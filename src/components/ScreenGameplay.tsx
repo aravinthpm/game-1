@@ -24,6 +24,7 @@ import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { HistoryModal } from './HistoryModal';
 import { LeaderboardModal } from './LeaderboardModal';
 import { SkuPlanningModal } from './SkuPlanningModal';
+import { ThemeToggle } from './ThemeToggle';
 import { TurnLedgerTable } from './TurnLedgerTable';
 import { WalkthroughModal } from './WalkthroughModal';
 
@@ -225,6 +226,7 @@ export const ScreenGameplay: React.FC<ScreenGameplayProps> = ({
 
           {/* Persistent History, Overall Table & Walkthrough Buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
+            <ThemeToggle tone="light" />
             <ExploreMoreMenu tone="light" />
             <button
               type="button"

@@ -57,6 +57,7 @@ import { CopyTableButton } from './CopyTableButton';
 import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { LeaderboardModal } from './LeaderboardModal';
 import { ReviewForm } from './ReviewForm';
+import { ThemeToggle } from './ThemeToggle';
 import { TurnLedgerTable } from './TurnLedgerTable';
 
 interface ScreenScorecardProps {
@@ -381,6 +382,7 @@ export const ScreenScorecard: React.FC<ScreenScorecardProps> = ({
 
         {/* Quick Top Actions */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <ThemeToggle />
           <ExploreMoreMenu />
           <button
             type="button"

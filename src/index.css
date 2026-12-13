@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+:root { --texture-line: rgba(122, 92, 54, 0.045); }
+html[data-theme='dark'] { --texture-line: rgba(255, 228, 170, 0.035); }
+
 /* Stardew-valley-style cozy pixel theme.
    The whole UI already uses the slate/indigo/emerald/amber/rose/sky Tailwind
    families, so remapping those tokens re-skins every screen without touching
@@ -97,14 +100,109 @@
   --shadow-lg: 0 5px 0 0 #7a5c36;
 }
 
+/* ---------- Dark version: lamplit-barn palette ----------
+   Each ramp is reversed rather than recoloured, so every pairing the components
+   already use (text-slate-900 on bg-slate-50, text-white on bg-slate-900,
+   text-amber-200 on bg-amber-400/15 ...) keeps its contrast by construction.
+   Driven by data-theme on <html>, the same switch and localStorage key as
+   gaganlabs.co.in, so the choice carries between the site and the game. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Night wood + lamplight (reversed parchment ramp) */
+  --color-slate-50: #1b1510;
+  --color-slate-100: #241c15;
+  --color-slate-200: #33281d;
+  --color-slate-300: #4a3a28;
+  --color-slate-400: #6d5739;
+  --color-slate-500: #9a7c52;
+  --color-slate-600: #bda173;
+  --color-slate-700: #d6bf96;
+  --color-slate-800: #e8d6b2;
+  --color-slate-900: #f5e8cb;
+  --color-slate-950: #fdf5e3;
+  --color-white: #231b14;
+
+  /* Moonlit sign blue */
+  --color-indigo-50: #122839;
+  --color-indigo-100: #1a384f;
+  --color-indigo-200: #1f4460;
+  --color-indigo-300: #265577;
+  --color-indigo-400: #2f6690;
+  --color-indigo-500: #3d7fa3;
+  --color-indigo-600: #5f9cbd;
+  --color-indigo-700: #8ebcd3;
+  --color-indigo-800: #b2d2e2;
+  --color-indigo-900: #cfe2ec;
+  --color-indigo-950: #e8f1f6;
+
+  /* Moonlit crop green */
+  --color-emerald-50: #15250f;
+  --color-emerald-100: #1b2f13;
+  --color-emerald-200: #2c491f;
+  --color-emerald-300: #375a26;
+  --color-emerald-400: #46702f;
+  --color-emerald-500: #5c8a3c;
+  --color-emerald-600: #7fac58;
+  --color-emerald-700: #a7c98b;
+  --color-emerald-800: #c3dda5;
+  --color-emerald-900: #dcecc9;
+  --color-emerald-950: #eef6e6;
+
+  /* Lantern gold */
+  --color-amber-50: #241a07;
+  --color-amber-100: #2f2209;
+  --color-amber-200: #4f3a10;
+  --color-amber-300: #6f5014;
+  --color-amber-400: #c08d1f;
+  --color-amber-500: #e0a82e;
+  --color-amber-600: #e8b84b;
+  --color-amber-700: #efc75e;
+  --color-amber-800: #f6e3a8;
+  --color-amber-900: #f9eac0;
+  --color-amber-950: #fdf6e0;
+
+  /* Embers */
+  --color-rose-50: #2a0f0a;
+  --color-rose-100: #30110c;
+  --color-rose-200: #521e16;
+  --color-rose-300: #70281e;
+  --color-rose-400: #a63a2b;
+  --color-rose-500: #c55740;
+  --color-rose-600: #d97a60;
+  --color-rose-700: #e8a08c;
+  --color-rose-800: #eec0b1;
+  --color-rose-900: #f6dad1;
+  --color-rose-950: #fbeee9;
+
+  /* Night river */
+  --color-sky-50: #0d2430;
+  --color-sky-100: #112d3a;
+  --color-sky-200: #1b4458;
+  --color-sky-300: #20526d;
+  --color-sky-400: #2e7fa6;
+  --color-sky-500: #2e8bb3;
+  --color-sky-600: #4fa3c7;
+  --color-sky-700: #76bcd6;
+  --color-sky-800: #a6d6e6;
+  --color-sky-900: #cbe8f1;
+  --color-sky-950: #e7f4f9;
+
+  /* Frames read as dark wood with a lit top edge */
+  --shadow-xs: 0 3px 0 0 #0f0b08;
+  --shadow-sm: 0 3px 0 0 #0f0b08;
+  --shadow-md: 0 4px 0 0 #0b0806;
+  --shadow-lg: 0 5px 0 0 #080605;
+}
+
 @layer base {
   body {
     font-family: 'Nunito', system-ui, -apple-system, sans-serif;
     /* Faint woven-mat texture, like Stardew's menu parchment. */
     background-color: var(--color-slate-50);
     background-image:
-      repeating-linear-gradient(0deg, rgba(122, 92, 54, 0.045) 0 2px, transparent 2px 4px),
-      repeating-linear-gradient(90deg, rgba(122, 92, 54, 0.045) 0 2px, transparent 2px 4px);
+      repeating-linear-gradient(0deg, var(--texture-line) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(90deg, var(--texture-line) 0 2px, transparent 2px 4px);
   }
 
   h1,

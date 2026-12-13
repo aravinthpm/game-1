@@ -11,6 +11,9 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # engine tests
 npm run build      # production build into dist/
+
+# Served from a subfolder instead of its own domain:
+BASE_PATH=/games/3-sku/ npm run build
 ```
 
 ## Online leaderboard & reviews

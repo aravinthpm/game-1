@@ -33,7 +33,9 @@ function makeLabel(monthIndex: number): {
   const yearNumber = yearIndex + 1;
   const monthOfYear = offset % 12;
   const mName = MONTH_NAMES[monthOfYear];
-  const displayYear = monthIndex >= 1 ? yearNumber - 2 : yearNumber;
+  // The 36-month history window reads as Y1-Y3 and the played months as Y4-Y5,
+  // matching getTurnCalendarInfo() and the Historical Explorer.
+  const displayYear = yearNumber - 2;
   return {
     yearNumber,
     monthOfYear,
@@ -446,24 +448,10 @@ export function executeMonthTurn(
   const cumBacklog = state.cumulative.backlogPenalty + monthBacklogPenalty;
   const cumGoodwill = state.cumulative.goodwillPenalty + monthGoodwillPenalty;
 
-  // Fill Rate (%): volume fulfilled on time / total new demand (or total demand evaluated)
-  // Using sum(newDemand) vs sum(fulfilled on time) OR sum(fulfilledUnits) / sum(newDemand + lost?):
-  // Note: When backlog exists, if SKU B has demand 300, fulfills 100 in M1 (200 backlog) and 200 in M2,
-  // counting `newDemand` across turns vs `fulfilled` can exceed 100% if backlog from M1 is fulfilled in M2 unless
-  // we measure "on-time fill" = min(availableStock, newDemand) OR cap at total newDemand.
-  // Actually, counting total demand evaluated each month = `newDemand` and on-time fulfilled =
-  // `min(newDemand, max(0, availableStock - priorBacklog))` OR `fulfilled / totalRequired`:
-  // Wait: `fulfilled / totalRequired` penalizes backlog twice if unresolved across 2 months, whereas
-  // `on-time fulfillment` = `min(newDemand, max(0, availableStock - priorBacklog))` / `newDemand` is strictly in [0%, 100%]!
-  // Let's check: in standard supply chain metrics, Fill Rate = (Demand satisfied immediately from stock on hand) / (Total Customer Demand), which is strictly 0%..100%!
-  // Wait: what if `totalRequired` is used in single month? Let's verify:
-  // If Month 1 newDemand = 400, available = 150 -> on-time fulfilled = 150, backlog = 250.
-  // Month 2 newDemand = 30, available = 500 -> priorBacklog (250) is cleared, and all 30 of Month 2's newDemand is satisfied on-time!
-  // Total newDemand = 430, total satisfied on time = 150 + 30 = 180 -> Fill Rate = 180/430 = 41.9%!
-  // Wait: what if we compare `fulfilledUnits / totalRequired`? In Month 1: 150/400. In Month 2: 280/280 -> (150+280)/(400+280) = 430/680 = 63.2%.
-  // Notice the prompt says: "Fill Rate (%) (volume fulfilled on time / total demand)".
-  // "volume fulfilled on time / total demand" literally means on-time fulfilled volume / total new demand! Let's compute both or use `onTimeFulfilled / totalNewDemand` cleanly so it NEVER exceeds 100% and accurately reflects "fulfilled on time"!
-  // Let's compute exact `monthNewDemand` and `monthOnTimeFulfilled`:
+  // Fill Rate (%) = demand served on time from stock / new demand, so it can
+  // never exceed 100%. Backlog cleared in a later month counts for the month it
+  // was raised, not the month it ships; using fulfilled/totalRequired instead
+  // would double-penalise a backlog that spans two months.
   let monthNewDemand = 0;
   let monthOnTimeFulfilled = 0;
   for (const sku of SKU_IDS) {

@@ -20,6 +20,7 @@ import { getTurnCalendarInfo } from '../engine/bot';
 import { SKU_CONFIGS, SKU_IDS, type SkuId } from '../engine/constants';
 import type { ScenarioData, SimulationState, TurnOrders } from '../engine/types';
 import { formatINR, formatINRCompact, formatUnits } from '../utils/formatters';
+import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { HistoryModal } from './HistoryModal';
 import { LeaderboardModal } from './LeaderboardModal';
 import { SkuPlanningModal } from './SkuPlanningModal';
@@ -224,6 +225,7 @@ export const ScreenGameplay: React.FC<ScreenGameplayProps> = ({
 
           {/* Persistent History, Overall Table & Walkthrough Buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
+            <ExploreMoreMenu tone="light" />
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}

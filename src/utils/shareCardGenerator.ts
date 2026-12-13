@@ -41,9 +41,9 @@ export function generateLinkedInAchievementPng(
 
   // 1. Background gradient (Executive Deep Navy -> Indigo)
   const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#020617');
-  bg.addColorStop(0.6, '#0f172a');
-  bg.addColorStop(1, '#1e1b4b');
+  bg.addColorStop(0, '#1e140c');
+  bg.addColorStop(0.6, '#2b1d12');
+  bg.addColorStop(1, '#1a384f');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
@@ -78,7 +78,7 @@ export function generateLinkedInAchievementPng(
   ctx.fill();
   ctx.strokeStyle = 'rgba(129, 140, 248, 0.5)';
   ctx.stroke();
-  ctx.fillStyle = '#c7d2fe';
+  ctx.fillStyle = '#b2d2e2';
   ctx.font = 'bold 14px Inter, system-ui, sans-serif';
   ctx.fillText('S&OP ARENA • DEMAND PLANNING SIM', 76, 66);
 
@@ -87,7 +87,7 @@ export function generateLinkedInAchievementPng(
   roundRect(ctx, 412, 44, 300, 34, 17);
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
   ctx.fill();
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = '#c9a86a';
   ctx.font = 'bold 13px monospace';
   ctx.fillText(seedText, 430, 66);
 
@@ -95,9 +95,9 @@ export function generateLinkedInAchievementPng(
   roundRect(ctx, 855, 44, 289, 36, 18);
   ctx.fillStyle = beatBot ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.22)';
   ctx.fill();
-  ctx.strokeStyle = beatBot ? '#34d399' : '#fbbf24';
+  ctx.strokeStyle = beatBot ? '#85b263' : '#efc75e';
   ctx.stroke();
-  ctx.fillStyle = beatBot ? '#6ee7b7' : '#fde68a';
+  ctx.fillStyle = beatBot ? '#a7c98b' : '#f6e3a8';
   ctx.font = 'bold 14px Inter, system-ui, sans-serif';
   ctx.fillText(
     beatBot ? '🏆 OUTPERFORMED OPTIMAL BOT' : '⚡ CHALLENGED OPTIMAL BOT',
@@ -106,11 +106,11 @@ export function generateLinkedInAchievementPng(
   );
 
   // 3. Player Name + Archetype
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#fffbf1';
   ctx.font = '800 42px Inter, system-ui, sans-serif';
   ctx.fillText(playerState.playerName.slice(0, 28), 56, 140);
 
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#85b263';
   ctx.font = 'bold 22px Inter, system-ui, sans-serif';
   ctx.fillText(`Archetype: ${score.archetype}`, 56, 178);
 
@@ -121,20 +121,20 @@ export function generateLinkedInAchievementPng(
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
   ctx.stroke();
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#a07f4e';
   ctx.font = 'bold 13px Inter, system-ui, sans-serif';
   ctx.fillText('COMPOSITE SCORE', 82, 244);
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#fffbf1';
   ctx.font = '800 72px Inter, system-ui, sans-serif';
   ctx.fillText(`${score.compositeScore}`, 80, 326);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#a07f4e';
   ctx.font = 'bold 24px Inter, system-ui, sans-serif';
   ctx.fillText('/ 100', 184, 326);
 
   const delta = playerState.cumulative.netProfit - botState.cumulative.netProfit;
-  ctx.fillStyle = delta >= 0 ? '#34d399' : '#fca5a5';
+  ctx.fillStyle = delta >= 0 ? '#85b263' : '#e8a08c';
   ctx.font = 'bold 14px Inter, system-ui, sans-serif';
   ctx.fillText(
     `${delta >= 0 ? '+' : ''}${formatINRCompact(delta)} vs. Bot`,
@@ -147,22 +147,22 @@ export function generateLinkedInAchievementPng(
     {
       label: 'TRUE NET PROFIT',
       val: formatINRCompact(playerState.cumulative.netProfit),
-      color: '#34d399',
+      color: '#85b263',
     },
     {
       label: 'FILL RATE',
       val: `${playerState.cumulative.fillRatePct.toFixed(1)}%`,
-      color: '#60a5fa',
+      color: '#4fa3c7',
     },
     {
       label: 'FRICTION COST',
       val: formatINRCompact(playerState.cumulative.operatingFrictionCost),
-      color: '#fbbf24',
+      color: '#efc75e',
     },
     {
       label: 'INVENTORY TURNS',
       val: `${playerState.cumulative.annualizedTurns.toFixed(2)}x`,
-      color: '#a78bfa',
+      color: '#8ebcd3',
     },
   ];
 
@@ -177,7 +177,7 @@ export function generateLinkedInAchievementPng(
     ctx.strokeStyle = 'rgba(255,255,255,0.12)';
     ctx.stroke();
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#a07f4e';
     ctx.font = 'bold 11px Inter, system-ui, sans-serif';
     ctx.fillText(m.label, mx + 16, my + 26);
 
@@ -197,20 +197,20 @@ export function generateLinkedInAchievementPng(
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.stroke();
 
-  ctx.fillStyle = '#e2e8f0';
+  ctx.fillStyle = '#e0c99c';
   ctx.font = 'bold 14px Inter, system-ui, sans-serif';
   ctx.fillText('Cumulative Profit: You vs. Optimal Bot', cx + 20, cy + 30);
 
   // Legend
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#85b263';
   ctx.fillRect(cx + 20, cy + 44, 16, 4);
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = '#c9a86a';
   ctx.font = '600 11px Inter, system-ui, sans-serif';
   ctx.fillText('You', cx + 42, cy + 50);
 
-  ctx.fillStyle = '#818cf8';
+  ctx.fillStyle = '#5f9cbd';
   ctx.fillRect(cx + 90, cy + 44, 16, 4);
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = '#c9a86a';
   ctx.fillText('Optimal Bot', cx + 112, cy + 50);
 
   const pSeries = playerState.logs.map((l) => l.cumulative.netProfit);
@@ -244,7 +244,7 @@ export function generateLinkedInAchievementPng(
   if (bSeries.length > 1) {
     ctx.save();
     ctx.setLineDash([6, 5]);
-    ctx.strokeStyle = '#818cf8';
+    ctx.strokeStyle = '#5f9cbd';
     ctx.lineWidth = 3;
     ctx.beginPath();
     bSeries.forEach((v, i) => {
@@ -257,7 +257,7 @@ export function generateLinkedInAchievementPng(
 
   // Player solid line + soft area
   if (pSeries.length > 1) {
-    ctx.strokeStyle = '#34d399';
+    ctx.strokeStyle = '#85b263';
     ctx.lineWidth = 3.5;
     ctx.beginPath();
     pSeries.forEach((v, i) => {
@@ -274,7 +274,7 @@ export function generateLinkedInAchievementPng(
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
   ctx.stroke();
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#fffbf1';
   ctx.font = 'bold 20px Inter, system-ui, sans-serif';
   ctx.fillText(
     `Can you beat ${score.compositeScore}/100 on Seed ${playerState.seed}?`,
@@ -282,7 +282,7 @@ export function generateLinkedInAchievementPng(
     538
   );
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#a07f4e';
   ctx.font = '500 14px Inter, system-ui, sans-serif';
   ctx.fillText(
     '3-SKU Demand Planning Simulation • Seasonal Runners, Lumpy B2B & Heavy Spares • Zero Future Sight',

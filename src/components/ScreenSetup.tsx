@@ -20,6 +20,7 @@ import { SKU_CONFIGS, SKU_IDS, type SkuId } from '../engine/constants';
 import type { AttemptRecord } from '../engine/scoring';
 import type { HorizonMonths, ScenarioData } from '../engine/types';
 import { formatINR, formatINRCompact, formatUnits } from '../utils/formatters';
+import { ExploreMoreMenu } from './ExploreMoreMenu';
 import { HistoricalExplorer } from './HistoricalExplorer';
 import { LeaderboardModal } from './LeaderboardModal';
 import { WalkthroughModal } from './WalkthroughModal';
@@ -74,6 +75,8 @@ export const ScreenSetup: React.FC<ScreenSetupProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <ExploreMoreMenu />
+
           <button
             type="button"
             onClick={() => setLeaderboardOpen(true)}

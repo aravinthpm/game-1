@@ -1,5 +1,4 @@
 import {
-  importAttemptsBatch,
   loadAllAttempts,
   loadSeedAttempts,
   saveSeedAttempt,
@@ -115,7 +114,8 @@ export async function fetchLeaderboard(seed?: string): Promise<{
     for (const item of [...mapped, ...local]) {
       byId.set(item.id, item);
     }
-    importAttemptsBatch(mapped);
+    // Deliberately NOT written to localStorage: that store is this device's own
+    // attempt history, shown as "Previous Attempts on this seed".
     return { records: Array.from(byId.values()), source: 'cloud' };
   } catch {
     return { records: local, source: 'local' };
@@ -130,5 +130,70 @@ export function buildSeedChallengeUrl(seed: string, horizon: 12 | 24): string {
     return url.toString();
   } catch {
     return `?seed=${encodeURIComponent(seed)}&horizon=${horizon}`;
+  }
+}
+
+export interface ReviewRecord {
+  id: string;
+  timestamp: string;
+  playerName: string;
+  rating: number;
+  comment: string;
+  seed: string;
+  horizon: 12 | 24;
+  compositeScore: number;
+}
+
+const REVIEW_STORAGE_KEY = 'sop_arena_reviews_v1';
+
+function saveReviewLocally(review: ReviewRecord): void {
+  try {
+    const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    const existing: ReviewRecord[] = Array.isArray(parsed) ? parsed : [];
+    localStorage.setItem(
+      REVIEW_STORAGE_KEY,
+      JSON.stringify([review, ...existing].slice(0, 50))
+    );
+  } catch {
+    // Ignore storage quota / private-mode errors
+  }
+}
+
+/**
+ * Stores a player review. Always kept locally; also published to the
+ * `sop_reviews` table when Supabase env vars are configured.
+ * Returns whether it reached the online database.
+ */
+export async function submitReview(review: ReviewRecord): Promise<{ saved: boolean; online: boolean }> {
+  saveReviewLocally(review);
+
+  if (!isCloudLeaderboardEnabled()) {
+    return { saved: true, online: false };
+  }
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/sop_reviews`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY!,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        id: review.id,
+        created_at: review.timestamp,
+        player_name: review.playerName,
+        rating: review.rating,
+        comment: review.comment,
+        seed: review.seed,
+        horizon: review.horizon,
+        composite_score: review.compositeScore,
+      }),
+    });
+    return { saved: true, online: res.ok };
+  } catch {
+    return { saved: true, online: false };
   }
 }

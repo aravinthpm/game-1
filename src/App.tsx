@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ScreenGameplay } from './components/ScreenGameplay';
 import { ScreenScorecard } from './components/ScreenScorecard';
 import { ScreenSetup } from './components/ScreenSetup';
@@ -55,6 +55,9 @@ export function App() {
 
   const scenario = useMemo(() => generateScenario(seed), [seed]);
 
+  /** Month already submitted, so a double-click cannot replay the turn. */
+  const submittedMonthRef = useRef(0);
+
   const handleSeedChange = (newSeed: string) => {
     setSeed(newSeed);
     setOpeningAir({ A: 0, B: 0, C: 0 });
@@ -74,6 +77,7 @@ export function App() {
   };
 
   const handleStartGame = () => {
+    submittedMonthRef.current = 0;
     const initial = createInitialSimulationState(
       scenario,
       playerName,
@@ -86,7 +90,9 @@ export function App() {
   };
 
   const handleSubmitTurn = (orders: TurnOrders) => {
-    if (!simState) return;
+    if (!simState || simState.completed) return;
+    if (submittedMonthRef.current === simState.currentMonth) return;
+    submittedMonthRef.current = simState.currentMonth;
     const nextState = executeMonthTurn(simState, scenario, orders);
     setSimState(nextState);
 

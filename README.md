@@ -24,7 +24,9 @@ Supabase project:
    and run it. This creates `sop_leaderboard` and `sop_reviews` with row-level
    security: anyone may submit, anyone may read the leaderboard, and reviews are
    readable only by you (from the Supabase dashboard).
-3. In **Project Settings → API**, copy the *Project URL* and the *anon public* key.
+3. In **Project Settings → API Keys**, copy the *Project URL* and the public key —
+   labelled either *anon public* (`eyJ...`) or *Publishable key*
+   (`sb_publishable_...`). Both work. Never ship the *service_role* / secret key.
 4. `cp .env.example .env` and fill in:
 
    ```
@@ -36,8 +38,10 @@ Supabase project:
    **Global Cloud Sync** instead of *Local + JSON Sync*.
 6. Set the same two variables in your host (Vercel / Netlify) for the deployed site.
 
-The anon key is safe to ship in a frontend build — it only grants what the
-row-level security policies above allow.
+The anon / publishable key is safe to ship in a frontend build — it only grants
+what the row-level security policies above allow: submit a run, read the
+leaderboard, submit a review. Reviews are not publicly readable, and nothing can
+be deleted or edited through the API, so the leaderboard cannot be wiped.
 
 ## Where things live
 
